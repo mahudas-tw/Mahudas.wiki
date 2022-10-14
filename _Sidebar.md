@@ -1,1 +1,5 @@
+# Git Commit規範
++ [Commit規範](https://github.com/MedialandDev/2022_08_Mahudas/wiki/Commit-Message%E8%A6%8F%E7%AF%84)
 # 快速開始
++ [Quick Start](https://github.com/MedialandDev/2022_08_Mahudas/wiki/Quick-Start)
++ [目錄結構](https://github.com/MedialandDev/2022_08_Mahudas/wiki/%E7%9B%AE%E9%8C%84%E7%B5%90%E6%A7%8B)
