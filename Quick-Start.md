@@ -31,3 +31,18 @@ npm i ../2022_08_Mahudas --save
 npm run mahudas
 ```
 
+## 掛載模式下的程式進入點
+當Mahudas被掛載成framework時，基本上並沒有一定需要某個程式進入點。因為controller、middleware、router...等等的資源都會被Mahudas主動載入。  
+Mahudas App的目錄結構跟Mahudas的原始結構一樣，唯一的差別是，Mahudas會在Mahudas App的根目錄尋找app.js並載入它。  
+開發者可以透過app.js處理生命週期或是其他需要早期被執行的程式：
+```js
+// app.js
+module.exports = (app) => {
+  app.on('configDidLoad', ()=> {
+    console.log('config檔被載入完成');
+  });
+  app.on('beforeClose', async ()=> {
+    // App即將被shut down，這裡通常會處理一些關閉資料庫等等的動作
+  });
+}
+```
