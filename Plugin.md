@@ -25,18 +25,18 @@ module.exports = {
 在開發階段，可以使用path來進行plugin的開發。
 
 # plugin的config
-大部分的plugin會需要一些參數才能運作，因此通常在plugin的`config.default.js`應該要指定預設的參數。  
+大部分的plugin會需要一些參數才能運作，因此通常plugin會有自己的`config/config.default.js`。  
 當某個Application載入plugin時，Application可以藉由自己的config檔案來複寫plugin的預設參數。
 
 # config的載入順序
-由於plugin被設計為可以一直包裝，因此有可能會有某個plugin是被另外一個plugin載入的狀況，因此，如果架構為：
+由於plugin被設計為小型的Application，可以被其他Application載入，因此有可能會有某個plugin是被另外一個plugin載入的狀況，因此，如果架構為：
 ```  
 App  
 ├─ plugin1  
    ├─ plugin2  
 ```
 
-config被載入的順序為：
+則config被載入的順序為：
 plugin2 -> plugin1 -> App  
 
 由於Mahudas本身是核心，因此Mahudas本身的config會在所有的plugin之前被載入。
