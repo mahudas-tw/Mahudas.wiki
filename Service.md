@@ -21,7 +21,7 @@ service支援三種寫法
 需要繼承`BaseContext`。
 
 例如
-```
+```js
 // service/path.js
 const { BaseContext } = global.app.CLASSES;
 
