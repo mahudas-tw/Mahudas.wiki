@@ -5,11 +5,11 @@ Plugin本身被視為是一個架構在Mahudas上的小型Application，其結�
 3. Plugin也可以擁有自己的plugin。  
 4. 但是plugin的router與controller不會被載入。  
 
-也就是說，可以透過不斷地封裝plugin擴充Mahudas，但是只有最外層的Application其router與controller才會被Mahudas載入生效。
+也就是說，可以透過不斷地封裝plugin來擴充Mahudas，但是只有最外層的Application其router與controller才會被Mahudas載入生效。
 
 # 設定plugin
-如果Application需要載入plugin，需要進行定義，定義plugin的檔案是`/config/plugin.xxx.js`。  
-檔案命名方式如同config檔案一樣，可以有預設的`config.default.js`，然後再依照`process.env.APP_ENV`指定不同環境下的設定。  
+如果Application需要載入plugin，需要定義設定檔來讓Mahudas讀取，設定plugin的檔案是`/config/plugin.xxx.js`。  
+檔案命名方式如同config檔案一樣，可以有預設的`plugin.default.js`，然後再依照`process.env.APP_ENV`指定不同環境下的設定。  
 `plugin.xxx.js`的寫法如下：
 ```js
 module.exports = {
@@ -21,7 +21,8 @@ module.exports = {
 }
 ```
 如果plugin是被npm安裝的話，需指定package，否則就用path指定plugin的本地路徑。  
-基本上package與path兩個參數是互斥的。
+基本上package與path兩個參數是互斥的。  
+在開發階段，可以使用path來進行plugin的開發。
 
 # plugin的config
 大部分的plugin會需要一些參數才能運作，因此通常在plugin的`config.default.js`應該要指定預設的參數。  
