@@ -49,7 +49,7 @@ module.exports = function geturl() {
 
 // 可以用 ctx.service.path.geturl() 進行呼叫
 ```
-**若是使用arrow function，會無法取得this.ctx**
+**注意：** 若是使用arrow function，會無法取得this.ctx
 
 ## Object
 可以回傳一個Object，裡面包含多個function。
@@ -65,3 +65,5 @@ module.exports = {
 
 // 可以用 ctx.service.path.geturl() 進行呼叫
 ```
+
+**注意：** 若是使用arrow function，會無法取得this.ctx
