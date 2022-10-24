@@ -13,6 +13,7 @@ Plugin本身被視為是一個架構在Mahudas上的小型Application，其結�
 `plugin.xxx.js`的寫法如下：
 ```js
 module.exports = {
+  // plugin-name 基本上沒有意義，只是用來識別，主要是看package或path兩個參數
   'plugin-name': {
     enable: true, // 是否載入這個plugin
     package: 'package name',
