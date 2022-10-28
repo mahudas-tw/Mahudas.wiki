@@ -1,5 +1,5 @@
 # Middleware
-middleware統一放在 `/app/middleware/` 目錄之下，Mahudas會自動將middleware儲存在 `ctx.middleware` 裡面。  
+middleware統一放在 `/app/middleware/` 目錄之下，Mahudas會自動將middleware儲存在 `app.middleware` 裡面。  
 middleware支援巢狀結構，例如：
 ```
 /app/middleware/user/jwt.js
@@ -7,8 +7,8 @@ middleware支援巢狀結構，例如：
 ```
 會被轉換成
 ```
-ctx.middleware.user.jwt
-ctx.middleware.user.vip.jwt
+app.middleware.user.jwt
+app.middleware.user.vip.jwt
 ```
 
 # Middleware的寫法
