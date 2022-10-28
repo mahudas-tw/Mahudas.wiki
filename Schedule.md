@@ -1,0 +1,59 @@
+# Schedule
+Schedule負責排程。  
+schedule統一放在 `/app/schedule/` 目錄之下，Mahudas會自動將schedule儲存在 `app.schedule` 裡面。  
+Mahudas會掃描 `/app/schedule/` 底下的子目錄，但不支援巢狀結構，例如：
+```
+/app/schedule/run_job.js
+/app/schedule/user/update_user.js
+```
+會被轉換成
+```
+app.schedule.runJob
+app.schedule.updateUser
+```
+
+# Schedule的寫法
+每一個js檔就是一個schedule job:
+```js
+module.exports = {
+  schedule: {
+    interval: '3m', // 每3分鐘執行一次
+    cron: '*/5 * * * * *',
+    start: true,
+    immediate: false,
+    enable: true,
+    env
+    timeZone: 'Asia/Taipei',
+  },
+  async task(ctx) {
+    console.log('running');
+  },
+};
+```
+schedule為job的設定，task則是要被執行的function。  
+schedule的參數說明如下：  
+參數 | 型別 | 說明
+--- | --- | ---
+interval | String/Number | 可以是數字(毫秒)或是字串([ms](https://www.npmjs.com/package/ms)的表示法)
+cron | String | 一般cron的表示法, interval與cron是互斥的設定，如果有interval就會以interval為優先
+start | Boolean | 是否馬上啟動job，預設為false
+immediate | Boolean | 是否馬上執行一次task，預設為false,
+enable | Boolean | 是否enable，若是false則不會採用這個schedule，預設為true
+env | String | 如果env符合process.env.APP_ENV才採用這個schedule，不設定此值的話就是所有的env都採用
+timeZone | String | 時區設定，預設為Taipei，此設定通常是在cron模式下才會有意義，在interval模式下不會使用到這個參數
+
+# Schedule的方法
+開始否個schedule:  
+```js
+app.schedule.someJob.stop();
+```
+
+停止某個schedule:  
+```js
+app.schedule.someJob.stop();
+```
+
+直接執行某個schedule的task:
+```js
+app.schedule.someJob.run();
+```
