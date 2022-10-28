@@ -57,3 +57,9 @@ app.schedule.someJob.stop();
 ```js
 app.schedule.someJob.run();
 ```
+
+# 取得Schedule是否有被啟動
+使用
+```js
+const isStarted = app.schedule.someJob.started; // true or false
+```
