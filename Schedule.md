@@ -18,7 +18,7 @@ app.schedule.updateUser
 module.exports = {
   schedule: {
     interval: '3m', // 每3分鐘執行一次
-    cron: '*/5 * * * * *',
+    cron: '*/5 * * * * *', // 每5秒執行一次
     start: true,
     immediate: false,
     enable: true,
