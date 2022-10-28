@@ -13,12 +13,27 @@ ctx.middleware.user.vip.jwt
 
 # Middleware的寫法
 middleware的寫法跟一般Koa的寫法差不多：  
+1. 回傳一個物件，裡面包含一個或多個middleware
 ```js
-module.exports = () => {
-  const jwt = async (ctx, next) => {
+// jwt.js
+module.exports = (app) => {
+  const pass = async (ctx, next) => {
     // do something
     ctx.state = 'ctx.state會往後傳遞';
     await next();
   }
 }
+// 可用app.middleware.jwt.pass取得
+```
+
+2. 或是直接回傳一個middleware
+```js
+// some.js
+module.exports = (app) => {
+  return async(ctx, next) => {
+    // do something
+    await next();
+  }
+}
+// 可用app.middleware.some取得
 ```
