@@ -1,7 +1,9 @@
 # Git Flow
 常態分支為 main 與 dev。  
 每次有新的feature開發時，由dev建立新的分支，開發完成後需要發送PR，至少一人approve後由發PR者 **squash merge** 到dev分支。  
+已經合併到dev的feature分支在任務結束後進行刪除。  
 當dev開發到一定程度需要推進版本時，再squash merge進 main ，在main的節點上加上版本標籤，然後進行release。  
+![](https://gitbook.tw/images/tw/gitflow/why-need-git-flow/flow.png)
 
 ## issue
 基本上，feature的開發分支，盡量以issue的號碼命名。  
