@@ -10,7 +10,7 @@
 因此，不管是要開發新功能、重構甚至是測試，請先發issue，並將issue指定給自己(或某個開發者)，讓其他人知道該issue會由誰處理。
 
 ## commit message
-為了避免編寫commit message過度花費時間，自行開發的分支裡的commit可以簡單描述就好，直到要PR進feature時，就需要遵守編寫規範。  
+為了避免編寫commit message過度花費時間，自行開發的分支裡的commit可以簡單描述就好，直到要PR進主分支時，就需要遵守編寫規範。  
 
 ### message範本
 message的編寫範例請參考[這裡](https://wadehuanglearning.blogspot.com/2019/05/commit-commit-commit-why-what-commit.html)。
