@@ -1,9 +1,9 @@
 # Git Flow
-每次新的版本由dev開出新的branch，命名規則為 **/feature/版本號**，例如/feature/0.0.1。  
-在feature之下，各個開發者自行開出branch，合併回feature時需要發送PR，至少一人approve後由發PR者merge squash到feature分支。  
+每次新的版本由dev開出新的branch，命名規則為 **版本號**，例如0.0.1。  
+在版本號之下，各個開發者自行開出feature branch，合併回版本號時需要發送PR，至少一人approve後由發PR者 **squash merge** 到版本號分支。  
 
 ## issue
-基本上，由feature開出的開發分支，盡量以issue的號碼命名。  
+基本上，feature的開發分支，盡量以issue的號碼命名。  
 因此，不管是要開發新功能、重構甚至是測試，請先發issue，並將issue指定給自己(或某個開發者)，讓其他人知道該issue會由誰處理。
 
 ## commit message
