@@ -1,6 +1,7 @@
 # Git Flow
-每次新的版本由dev開出新的branch，命名規則為 **版本號**，例如0.0.1。  
-在版本號之下，各個開發者自行開出feature branch，合併回版本號時需要發送PR，至少一人approve後由發PR者 **squash merge** 到版本號分支。  
+常態分支為 main 與 dev。  
+每次有新的feature開發時，由dev建立新的分支，開發完成後需要發送PR，至少一人approve後由發PR者 **squash merge** 到dev分支。  
+當dev開發到一定程度需要推進版本時，再squash merge進 main ，在main的節點上加上版本標籤，然後進行release。  
 
 ## issue
 基本上，feature的開發分支，盡量以issue的號碼命名。  
