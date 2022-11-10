@@ -12,8 +12,6 @@
 ## commit message
 為了避免編寫commit message過度花費時間，自行開發的分支裡的commit可以簡單描述就好，直到要PR進feature時，就需要遵守編寫規範。  
 
-feature分支合併到dev時，只需列出這次的feature所處理的issue編號列表。
-
 ### message範本
 message的編寫範例請參考[這裡](https://wadehuanglearning.blogspot.com/2019/05/commit-commit-commit-why-what-commit.html)。
 ```
