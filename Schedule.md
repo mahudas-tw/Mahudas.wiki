@@ -1,7 +1,7 @@
 # Schedule
 Schedule負責排程。  
 schedule統一放在 `/app/schedule/` 目錄之下，Mahudas會自動將schedule儲存在 `app.schedule` 裡面。  
-Mahudas會掃描 `/app/schedule/` 底下的子目錄，但不支援巢狀結構，例如：
+Mahudas會掃描 `/app/schedule/` 底下的子目錄，支援巢狀結構，例如：
 ```
 /app/schedule/run_job.js
 /app/schedule/user/update_user.js
@@ -9,8 +9,11 @@ Mahudas會掃描 `/app/schedule/` 底下的子目錄，但不支援巢狀結構�
 會被轉換成
 ```
 app.schedule.runJob
-app.schedule.updateUser
+app.schedule.user/updateUser
 ```
+
+schedule的載入順序是在router之後，當schedule被載入後app就會發送`didLoad`事件。  
+但此時app的http server尚未被啟動，因此如果schedule被設定為馬上執行又需要發送request到http server時，最好改成等到`serverDidRead`事件後再手動啟動schedule。
 
 # Schedule的寫法
 每一個js檔就是一個schedule job:
@@ -43,7 +46,7 @@ env | String | 如果env符合process.env.APP_ENV才採用這個schedule，不�
 timeZone | String | 時區設定，預設為Taipei，此設定通常是在cron模式下才會有意義，在interval模式下不會使用到這個參數
 
 # Schedule的方法
-開始否個schedule:  
+開始某個schedule:  
 ```js
 app.schedule.someJob.stop();
 ```
