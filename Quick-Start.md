@@ -31,7 +31,7 @@ npm i ../2022_08_Mahudas --save
 npm run mahudas
 ```
 
-## 掛載模式下的程式進入點
+## framework模式下的程式進入點
 當Mahudas被掛載成framework時，基本上並沒有一定需要某個程式進入點。因為controller、middleware、router...等等的資源都會被Mahudas主動載入。  
 Mahudas App的目錄結構跟Mahudas的原始結構一樣，唯一的差別是，Mahudas會在Mahudas App的根目錄尋找app.js並載入它。  
 開發者可以透過app.js處理生命週期或是其他需要早期被執行的程式：
@@ -46,3 +46,18 @@ module.exports = (app) => {
   });
 }
 ```
+
+## mount模式
+在某些時候Mahudas可能不會是主要的http server，而是掛載到別的http server，例如: Nuxt。
+這時Mahudas就需要成為mount模式，在mount模式下，Mahudas不會啟動自己的http監聽，並且需要回傳app.callback()給其他http server使用。
+```js
+const Mahudas = require('mahudas');
+
+const app = new Mahudas({
+  startMode: 'mount',
+  root: __dirname,
+});
+
+module.exports = app.callback();
+```
+
