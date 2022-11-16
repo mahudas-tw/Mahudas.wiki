@@ -61,3 +61,14 @@ const app = new Mahudas({
 module.exports = app.callback();
 ```
 
+## 參數
+如果開發者自行new Mahudas()時，可以允許帶入參數：
+```js
+const app = new Mahudas(options);
+```
+參數 | 說明
+--- | ---
+startMode | 通常不會特別指定，預設會由Mahudas自行判斷，除非是要成為mount模式才需要指定startMode='mount'
+root | 可以直接指定app的根目錄，這種情況通常是在啟動目錄與Mahudas app不在同一個層級時，強制指定app目錄
+
+
