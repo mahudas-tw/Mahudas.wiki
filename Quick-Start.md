@@ -61,7 +61,7 @@ const app = new Mahudas({
 module.exports = app.callback();
 ```
 
-## 參數
+## 啟動參數
 如果開發者自行new Mahudas()時，可以允許帶入參數：
 ```js
 const app = new Mahudas(options);
