@@ -34,6 +34,6 @@ release建立之後，沒意外的話action也會被啟動，點選到**Actions*
 
 ## 注意
 + 在確定要publish package之前，請記得將package.json裡的版本號進行修改。
-+ 預設的`npm-publish.yml`裡會執行`npm test`，如果沒有寫測試，請記得將package.json裡的test改成`echo 0`(原本是echo 1)，否則會被視為是測試錯誤。
++ 預設的`npm-publish.yml`裡會執行`npm test`，如果沒有寫測試，請記得將package.json裡的test改成`exit 0`(原本是`exit 1`)，否則會被視為是測試錯誤。
 
 
