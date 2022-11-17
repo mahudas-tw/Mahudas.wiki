@@ -1,5 +1,3 @@
-這邊以Mahudas的相關package為例，使用Github Actions自動發佈到npm。
-
 ## Github Actions的設定
 選擇「**Publish Node.js Package**」這個action。  
 會進入`npm-publish.yml`的設定畫面。  
