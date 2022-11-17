@@ -10,7 +10,23 @@ npm i
 node index
 ```
 
-### 掛載模式
+### npm
+在package.json的script裡加上啟動命令：
+```json
+{
+  "script": {
+    "mahudas": "NODE_ENV=dev APP_ENV=dev mahudas"
+  }
+}
+```
+
+安裝mahudas並執行，在這種模式下啟動，app.startMode==='framework'
+```
+npm mahudas -s
+npm run mahudas
+```
+
+### 本地掛載
 目前可以透過GitHub或是指定本機目錄的方式來將Mahudas安裝到自行編寫的App之下。  
 例如：
 ```
