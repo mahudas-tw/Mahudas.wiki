@@ -21,6 +21,6 @@ stage環境的觸發條件設定：`^\d+\.\d+\.\d+s\d+$`
 只要符合這個條件的Tag就會被發佈到stage環境裡。
 
 ## production
-production環境的觸發條件為：`^\d+\.\d+\.\d+$`
+production環境的觸發條件為：`^\d+\.\d+\.\d+$`  
 意思就是 `版本號`。
 
