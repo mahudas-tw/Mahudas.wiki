@@ -1,7 +1,6 @@
 # Service
-service統一放在 `/app/service/` 目錄裡，Ｍahudas會將service注入到 `app.service` 與 `ctx.service` 裡。  
+service統一放在 `/app/service/` 目錄裡，Ｍahudas會將service注入到 `ctx.service` 裡。  
 在大部分的情況下，`ctx.service` 裡的serrvice可以透過`this.ctx`取得ctx物件。  
-但若是使用`app.service`的話，`this.ctx`會是一個空的ctx，並無意義。
 
 service支援巢狀結構，例如：
 ```
@@ -14,11 +13,18 @@ ctx.service.user.login
 ctx.service.user.vip.create
 ```
 
+## 非request階段時的service操作
+由於service是透過`ctx.service`取得，因此如果是要在非request的狀態下操作service的話，需要透過`app.newContext()`來取得一個假設的ctx：  
+```js
+const ctx = app.newContext();
+ctx.service.user.login();
+```
+
 # Service的寫法
 service支援三種寫法
 
 ## Class
-需要繼承`BaseContext`。
+需要繼承`BaseService`。
 
 例如
 ```js
