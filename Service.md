@@ -23,9 +23,9 @@ service支援三種寫法
 例如
 ```js
 // service/path.js
-const { BaseContext } = global.app.CLASSES;
+const { BaseService } = global.app.CLASSES;
 
-class Demo extends BaseContext {
+class Demo extends BaseService {
   async geturl() {
     return `ctx.originUrl=${ctx.originalUrl}`;
   }
