@@ -9,7 +9,7 @@ Mahudas會掃描 `/app/schedule/` 底下的子目錄，支援巢狀結構，例�
 會被轉換成
 ```
 app.schedule.runJob
-app.schedule.user/updateUser
+app.schedule.user.updateUser
 ```
 
 schedule的載入順序是在router之後，當schedule被載入後app就會發送`didLoad`事件。  
@@ -48,7 +48,7 @@ timeZone | String | 時區設定，預設為Taipei，此設定通常是在cron�
 # Schedule的方法
 開始某個schedule:  
 ```js
-app.schedule.someJob.stop();
+app.schedule.someJob.start();
 ```
 
 停止某個schedule:  
