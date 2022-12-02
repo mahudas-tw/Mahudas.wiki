@@ -55,4 +55,23 @@ FQDN(target:String) | 是否為頂級網域
 is(target:String) | 是否為ip
 url(target:String, [options:Object]) | 是否為url，參數請參考[這裡](https://github.com/validatorjs/validator.js/blob/master/src/lib/isURL.js)
 
-
+## app.utils.to
+相較於`app.utils.is`是做資料驗證，`app.utils.to`是除了資料驗證以外，也進行了資料轉換，可以快速的將不同型別進行轉換。  
+由於也進行了資料驗證，因此若是資料驗證不符合的話，`app.utils.to`回傳的就會是空字串或是null。(每個function不一定)
+function | 說明
+--- | ---
+string(target:*) | 強制轉換成字串，過濾一些已知的有害字元(看不見的特殊字元)，並且trim，null或undefined會被轉換成空字串。
+alphanumeric(target:*) | 轉換成只有「英文與數字」的字串，若是字串裡有其他字元，則回傳空字串。
+normalString(target:*) | 轉換成只有「英文字母、數字、以及_@.-」的字串，若是有其他字串，則回傳空字串。
+number(target:*) | 轉換成數字，若不是數字，會回傳NaN。
+email(target:*) | 驗證是否為email，否則回傳空字串。
+mongoID(target:*) | 驗證是否為mongo的ObjectID，否則回傳空字串。
+url(target:*) | 驗證是否為url，否則回傳空字串。
+boolean(target:*, [restrict:Boolean=true] | 轉換成Boolean，預設除了1,'1','true',或true以外，都返回false。如果restrict=false，則只有0,'0',false或'false'才會回傳false，其餘都是true。
+json(target:*) | 轉換成json，轉換出來的物件會是原物件的deep copy。失敗的話會回傳null。
+escapeRegex(target:*) | 過濾掉危險的Regex，用來保護資料庫避免惡意query。(其實很少用到)
+escape(target:*) | 將 <, >, &, ', " 以及 / 取代成HTML編碼
+SBC(target:*) | 將字串裡的全形字轉為半形字
+latlng(target:*) | 將經緯度的字串(`'${lat},${lng}'`)轉成經緯度的物件`{lat: 22.1111, lng: 120.1111}`，會做經緯度驗證，若是非合法的經緯度，則回傳空物件`{}`
+date(target:*) | 驗證傳入的日期格式是否為'YYYY-MM-DD'格式，用dayjs驗證，若是合法，則回傳'YYYY-MM-DD'，否則回傳空字串。
+datetime(target:*) | 驗證傳入的日期格式是否為'YYYY-MM-DD HH:mm:ss'格式，用dayjs驗證，若是合法，則回傳'YYYY-MM-DD HH:mm:ss'，否則回傳空字串。
