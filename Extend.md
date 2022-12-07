@@ -75,3 +75,11 @@ SBC(target:*) | 將字串裡的全形字轉為半形字
 latlng(target:*) | 將經緯度的字串(`'${lat},${lng}'`)轉成經緯度的物件`{lat: 22.1111, lng: 120.1111}`，會做經緯度驗證，若是非合法的經緯度，則回傳空物件`{}`
 date(target:*) | 驗證傳入的日期格式是否為'YYYY-MM-DD'格式，用dayjs驗證，若是合法，則回傳'YYYY-MM-DD'，否則回傳空字串。
 datetime(target:*) | 驗證傳入的日期格式是否為'YYYY-MM-DD HH:mm:ss'格式，用dayjs驗證，若是合法，則回傳'YYYY-MM-DD HH:mm:ss'，否則回傳空字串。
+
+## app.utils.dayjs
+`app.utils.dayjs`基本上就是dayjs本身，但是額外擴充了幾個function
+function | 說明
+--- | ---
+isValid(date:String, strict:Boolean=false, format:String='YYYY-MM-DD') | 驗證輸入的字串是否是合法的日期字串
+loadPlugin(pluginName:String) | 導入dayjs的extends，等同於`dayjs.extend('dayjs/plugin/${pluginName}')`
+loadLocale(localeName) | 等同於`dayjs.locale(localeName)`
