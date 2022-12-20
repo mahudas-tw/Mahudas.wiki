@@ -24,3 +24,39 @@ stage環境的觸發條件設定：`^\d+\.\d+\.\d+s\d+$`
 production環境的觸發條件為：`^\d+\.\d+\.\d+$`  
 意思就是 `版本號`。
 
+# cloudbuild.yaml範例
+CloudBuild設定時可以建立**替代變數**，這個範例裡的**_SERVICE_NAME、_APP_ENV**皆是帶入的替代變數。  
+**$PROJECT_ID、$TAG_NAME**則是CloudBuild的內建變數。
+```yaml
+steps:
+  # 建立一個${_SERVICE_NAME}-${_APP_ENV}:$TAG_NAME的image，最後一個參數指向的是Dockerfile存在的目錄
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      [
+        'build',
+        '-t',
+        'gcr.io/$PROJECT_ID/${_SERVICE_NAME}-${_APP_ENV}:$TAG_NAME',
+        '.',
+      ]
+
+  # 將image推倒Container Registry
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['push', 'gcr.io/$PROJECT_ID/${_SERVICE_NAME}-${_APP_ENV}:$TAG_NAME']
+
+  # 部署到Cloud Run
+  # 以TAG_NAME以及_APP_ENV用來判斷是否需要導流
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    entrypoint: bash
+    args:
+      - '-c'
+      - |
+        tag=$TAG_NAME
+        gcloud run deploy ${_SERVICE_NAME}-${_APP_ENV} --image=gcr.io/$PROJECT_ID/${_SERVICE_NAME}-${_APP_ENV}:$TAG_NAME --revision-suffix=v${tag//./-} --set-env-vars "APP_ENV=${_APP_ENV}" --region=asia-east1 --platform=managed --allow-unauthenticated --no-traffic
+        if [[ "$TAG_NAME" =~ ^[0-9]+\.[0-9]+\.[0-9]+(s|b)[0-9]+$ || "${_APP_ENV}" == "production" ]]; then 
+          gcloud run services update-traffic ${_SERVICE_NAME}-${_APP_ENV} --region=asia-east1 --to-latest
+        fi
+timeout: 3000s
+images:
+  - 'gcr.io/$PROJECT_ID/${_SERVICE_NAME}-${_APP_ENV}:$TAG_NAME'
+
+```
