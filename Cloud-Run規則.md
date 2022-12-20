@@ -25,7 +25,7 @@ production環境的觸發條件為：`^\d+\.\d+\.\d+$`
 意思就是 `版本號`。
 
 # cloudbuild.yaml範例
-CloudBuild設定時可以建立**替代變數**，這個範例裡的**_SERVICE_NAME、_APP_ENV**皆是帶入的替代變數。  
+CloudBuild設定時可以建立**替代變數**，這個範例裡的 **_SERVICE_NAME、_APP_ENV** 皆是帶入的替代變數。  
 **$PROJECT_ID、$TAG_NAME**則是CloudBuild的內建變數。
 ```yaml
 steps:
