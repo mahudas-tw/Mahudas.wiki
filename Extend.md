@@ -69,7 +69,7 @@ mongoID(target:*) | 驗證是否為mongo的ObjectID，否則回傳空字串。
 url(target:*) | 驗證是否為url，否則回傳空字串。
 boolean(target:*, [restrict:Boolean=true] | 轉換成Boolean，預設除了1,'1','true',或true以外，都返回false。如果restrict=false，則只有0,'0',false或'false'才會回傳false，其餘都是true。
 json(target:*) | 轉換成json，轉換出來的物件會是原物件的deep copy。失敗的話會回傳null。
-array(target:*) | 轉換成array轉換出來的物件會是原物件的deep copy。失敗的話會回傳null。
+array(target:*) | 轉換成array，轉換出來的物件會是原物件的deep copy。失敗的話會回傳null。
 escapeRegex(target:*) | 過濾掉危險的Regex，用來保護資料庫避免惡意query。(其實很少用到)
 escape(target:*) | 將 <, >, &, ', " 以及 / 取代成HTML編碼
 SBC(target:*) | 將字串裡的全形字轉為半形字
