@@ -3,6 +3,7 @@ extend分成兩種，一種是擴充app，一種是擴充ctx，分別以 `/app/e
 需要注意的是，extend如果是對ctx進行擴充，以目前的設計，並不會將ctx綁定到extend裡，因此如果需要存取ctx，須透過controller或service。
 
 # Extend的寫法
+## 直接Export Object
 在`application.js`或`context.js`直接回傳一個Object，定義要擴充的function或properties。  
 例如；
 ```js
@@ -14,8 +15,19 @@ module.exports = {
     }
   }
 }
-
 // 可以使用 app.utils.toJson() 呼叫
+```
+
+## 使用function回傳Object
+有時我們有些extend會需要使用到config，這時Mahudas也允許extend是一個function的形式，接收app為參數，回傳Object：
+```js
+module.exports = (app) => {
+  const {config} = app;
+
+  return {
+    someThing: (config) => { console.log(config); }
+  }
+}
 ```
 
 # Mahudas內建的extend
