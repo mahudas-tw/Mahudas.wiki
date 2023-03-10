@@ -16,3 +16,5 @@
 + [Extend](https://github.com/MedialandDev/2022_08_Mahudas/wiki/Extend)
 + [Schedule](https://github.com/MedialandDev/2022_08_Mahudas/wiki/Schedule)
 + [Plugin](https://github.com/MedialandDev/2022_08_Mahudas/wiki/Plugin)
+# Mahudas Plugins
++ [Plugins列表](https://github.com/MedialandDev/2022_08_Mahudas/wiki/mahudas_plugins)
