@@ -13,7 +13,7 @@ app.schedule.user.updateUser
 ```
 
 schedule的載入順序是在router之後，當schedule被載入後app就會發送`didLoad`事件。  
-但此時app的http server尚未被啟動，因此如果schedule被設定為馬上執行又需要發送request到http server時，最好改成等到`serverDidRead`事件後再手動啟動schedule。
+如果schedule被設定為馬上執行(immediate:true)，會在`serverDidRead`事件後執行。
 
 # Schedule的寫法
 每一個js檔就是一個schedule job:
