@@ -97,7 +97,7 @@ loadLocale(localeName) | 等同於`dayjs.locale(localeName)`
 
 ### ctx.runInBackground
 如果有一些動作可以在背景執行，且不希望阻礙目前時間進程的，可以透過`ctx.runInBackground`放到背景裡執行。  
-```
+```js
 // 用法
 const test = async(p1, p2) => {
   // do something
