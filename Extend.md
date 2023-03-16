@@ -31,13 +31,9 @@ module.exports = (app) => {
 ```
 
 # Mahudas內建的extend
-Mahudas本身內建了application extend：
 
-## app.logger
-### app.logger.console(...args):void
-擴充原生的console.log，會將時間與發生console.log的程式碼跟著輸出到console上，方便debug。
-
-## app.utils.is
+## Application
+### app.utils.is
 app.utils.is 是做資料/型別檢驗，基本上都是回傳Boolean
 function | 說明
 --- | ---
@@ -67,7 +63,7 @@ FQDN(target:String) | 是否為頂級網域
 is(target:String) | 是否為ip
 url(target:String, [options:Object]) | 是否為url，參數請參考[這裡](https://github.com/validatorjs/validator.js/blob/master/src/lib/isURL.js)
 
-## app.utils.to
+### app.utils.to
 相較於`app.utils.is`是做資料驗證，`app.utils.to`是除了資料驗證以外，也進行了資料轉換，可以快速的將不同型別進行轉換。  
 由於也進行了資料驗證，因此若是資料驗證不符合的話，`app.utils.to`回傳的就會是空字串或是null。(每個function不一定)
 function | 說明
@@ -89,10 +85,27 @@ latlng(target:*) | 將經緯度的字串(`'${lat},${lng}'`)轉成經緯度的物
 date(target:*) | 驗證傳入的日期格式是否為'YYYY-MM-DD'格式，用dayjs驗證，若是合法，則回傳'YYYY-MM-DD'，否則回傳空字串。
 datetime(target:*) | 驗證傳入的日期格式是否為'YYYY-MM-DD HH:mm:ss'格式，用dayjs驗證，若是合法，則回傳'YYYY-MM-DD HH:mm:ss'，否則回傳空字串。
 
-## app.utils.dayjs
+### app.utils.dayjs
 `app.utils.dayjs`基本上就是dayjs本身，但是額外擴充了幾個function
 function | 說明
 --- | ---
 isValid(date:String, strict:Boolean=false, format:String='YYYY-MM-DD') | 驗證輸入的字串是否是合法的日期字串
 loadPlugin(pluginName:String) | 導入dayjs的extends，等同於`dayjs.extend('dayjs/plugin/${pluginName}')`
 loadLocale(localeName) | 等同於`dayjs.locale(localeName)`
+
+## Context
+
+### ctx.runInBackground
+如果有一些動作可以在背景執行，且不希望阻礙目前時間進程的，可以透過`ctx.runInBackground`放到背景裡執行。  
+```
+// 用法
+const test = async(p1, p2) => {
+  // do something
+
+  console.log(p1, p2); // it will print '參數1 參數2'
+}
+ctx.runInBackground(test, ['參數1', '參數2']);
+```
+
+放到runInBackground裡執行的動作，如果有發生錯誤，會被捕捉，並發送到`onBackgroundError`事件。  
+如果要知道有哪些錯誤發生在背景裡，可以監聽`onBackgroundError`事件。
