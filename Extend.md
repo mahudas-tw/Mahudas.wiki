@@ -93,6 +93,10 @@ isValid(date:String, strict:Boolean=false, format:String='YYYY-MM-DD') | 驗證�
 loadPlugin(pluginName:String) | 導入dayjs的extends，等同於`dayjs.extend('dayjs/plugin/${pluginName}')`
 loadLocale(localeName) | 等同於`dayjs.locale(localeName)`
 
+### app.logger & app.coreLogger
+[請參考Logger單元。](https://github.com/MedialandDev/2022_08_Mahudas/wiki/Logger)
+
+
 ## Context
 
 ### ctx.runInBackground
