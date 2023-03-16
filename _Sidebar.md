@@ -17,6 +17,7 @@
   + [內建的Application extend](https://github.com/MedialandDev/2022_08_Mahudas/wiki/Extend#application)
   + [內建的Context extend](https://github.com/MedialandDev/2022_08_Mahudas/wiki/Extend#context)
 + [Schedule](https://github.com/MedialandDev/2022_08_Mahudas/wiki/Schedule)
++ [Logger](https://github.com/MedialandDev/2022_08_Mahudas/wiki/Logger)
 + [Plugin](https://github.com/MedialandDev/2022_08_Mahudas/wiki/Plugin)
 # Mahudas Plugins
 + [Plugins列表](https://github.com/MedialandDev/2022_08_Mahudas/wiki/mahudas_plugins)
