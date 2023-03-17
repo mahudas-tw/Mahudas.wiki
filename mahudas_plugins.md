@@ -15,4 +15,4 @@
 [@mahudas/jwt](https://github.com/MedialandDev/mahudas-jwt)
 
 ## Validator
-[mahudas-validator](https://github.com/MedialandDev/mahudas-validator)
+[@mahudas/validator](https://github.com/MedialandDev/mahudas-validator)
