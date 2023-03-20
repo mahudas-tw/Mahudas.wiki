@@ -8,6 +8,9 @@
 ## Sequelize-mysql
 [@mahudas/sequelize-mysql](https://github.com/MedialandDev/mahudas-sequelize-mysql)
 
+## MariaDB
+[@mahudas/mariadb](https://github.com/MedialandDev/mahudas-mariadb)
+
 ## Redis
 [@mahudas/redis](https://github.com/MedialandDev/mahudas-redis)
 
