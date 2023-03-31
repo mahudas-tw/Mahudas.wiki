@@ -6,7 +6,7 @@ Mahudas的logger是以winston為基礎的logger，可以輸出到console也可�
 `app.coreLogger`平常只是系統用來輸出一些資訊使用，開發者可以視情況使用，一般來說還是傾向於使用`app.logger`。  
 
 ## app.logger
-** 注意：`app.logger`會在config被載入後才會被實體化，因此在`configDidLoad`之前是不能使用`app.logger`的。 **   
+**注意**：`app.logger`會在config被載入後才會被實體化，因此在`configDidLoad`之前是不能使用`app.logger`的。  
 
 `app.logger`是一個可被設定的logger，預設的設定值以及說明如下：
 
