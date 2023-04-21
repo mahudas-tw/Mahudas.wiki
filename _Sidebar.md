@@ -1,5 +1,5 @@
 # 規範
-+ [Commit規範](https://github.com/mahudas-tw/Mahudas/wiki/Commit-Message%E8%A6%8F%E7%AF%84)
++ [Commit規範](/wiki/Commit-Message%E8%A6%8F%E7%AF%84)
 + [資料庫命名規範](https://github.com/mahudas-tw/Mahudas/wiki/%E8%B3%87%E6%96%99%E5%BA%AB%E5%91%BD%E5%90%8D%E8%A6%8F%E7%AF%84)
 + [CloudRun規則](https://github.com/mahudas-tw/Mahudas/wiki/Cloud-Run%E8%A6%8F%E5%89%87)
 # 技術文件
