@@ -3,6 +3,7 @@
 + [資料庫命名規範](https://github.com/MedialandDev/2022_08_Mahudas/wiki/%E8%B3%87%E6%96%99%E5%BA%AB%E5%91%BD%E5%90%8D%E8%A6%8F%E7%AF%84)
 + [CloudRun規則](https://github.com/MedialandDev/2022_08_Mahudas/wiki/Cloud-Run%E8%A6%8F%E5%89%87)
 # 技術文件
++ [GCS CORS設定](https://github.com/MedialandDev/2022_08_Mahudas/wiki/GCS-CORS%E8%A8%AD%E5%AE%9A)
 + [GitHub NPM Publish設定](https://github.com/MedialandDev/2022_08_Mahudas/wiki/NPM-publish%E8%A8%AD%E5%AE%9A)
 + [Redis架設](https://github.com/MedialandDev/2022_08_Mahudas/wiki/Redis%E6%9E%B6%E8%A8%AD)
 # Mahudas
