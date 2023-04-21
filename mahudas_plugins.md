@@ -1,21 +1,21 @@
 # Mahudas Plugins
 ## Apollo4
-[@mahudas/apollo4](https://github.com/MedialandDev/mahudas-apollo4)
+[@mahudas/apollo4](https://github.com/mahudas-tw/mahudas-apollo4)
 
 ## Mongoose
-[@mahudas/mongoose](https://github.com/MedialandDev/mahudas-mongoose)
+[@mahudas/mongoose](https://github.com/mahudas-tw/mahudas-mongoose)
 
 ## Sequelize-mysql
-[@mahudas/sequelize-mysql](https://github.com/MedialandDev/mahudas-sequelize-mysql)
+[@mahudas/sequelize-mysql](https://github.com/mahudas-tw/mahudas-sequelize-mysql)
 
 ## MariaDB
-[@mahudas/mariadb](https://github.com/MedialandDev/mahudas-mariadb)
+[@mahudas/mariadb](https://github.com/mahudas-tw/mahudas-mariadb)
 
 ## Redis
-[@mahudas/redis](https://github.com/MedialandDev/mahudas-redis)
+[@mahudas/redis](https://github.com/mahudas-tw/mahudas-redis)
 
 ## JWT
-[@mahudas/jwt](https://github.com/MedialandDev/mahudas-jwt)
+[@mahudas/jwt](https://github.com/mahudas-tw/mahudas-jwt)
 
 ## Validator
-[@mahudas/validator](https://github.com/MedialandDev/mahudas-validator)
+[@mahudas/validator](https://github.com/mahudas-tw/mahudas-validator)
