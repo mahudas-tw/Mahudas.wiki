@@ -4,7 +4,7 @@
 + [CloudRun規則](https://github.com/MedialandDev/2022_08_Mahudas/wiki/Cloud-Run%E8%A6%8F%E5%89%87)
 # 技術文件
 + [GitHub NPM Publish設定](https://github.com/MedialandDev/2022_08_Mahudas/wiki/NPM-publish%E8%A8%AD%E5%AE%9A)
-+ [Redis架設]
++ [Redis架設](https://github.com/MedialandDev/2022_08_Mahudas/wiki/Redis%E6%9E%B6%E8%A8%AD)
 # Mahudas
 + [Quick Start](https://github.com/MedialandDev/2022_08_Mahudas/wiki/Quick-Start)
 + [目錄結構](https://github.com/MedialandDev/2022_08_Mahudas/wiki/%E7%9B%AE%E9%8C%84%E7%B5%90%E6%A7%8B)
