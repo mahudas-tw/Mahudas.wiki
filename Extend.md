@@ -113,3 +113,26 @@ ctx.runInBackground(test, ['參數1', '參數2']);
 
 放到runInBackground裡執行的動作，如果有發生錯誤，會被捕捉，並發送到`onBackgroundError`事件。  
 如果要知道有哪些錯誤發生在背景裡，可以監聽`onBackgroundError`事件。
+
+### ctx.runAndCache
+定義：
+```js
+ctx.runAndCache(key:String, fn:function, params:[*]): Promise
+```
+參數名稱 | 型別 | 說明
+--- | --- | ---
+key | String | 識別key值，使用者自訂，用來區隔不同的執行命令
+fn | function | 要被執行的function
+params | [*] | 要傳入給fn的參數
+
+在同一個ctx階段時，如果有時有一些function有可能會同時被多個service呼叫，或是在不同的時間點會被呼叫，為了避免造成運算資源浪費(通常是讀取資料庫)，希望能夠確保該function只會被執行一次的話，可以用`ctx.runAndCache`。  
+另外，`ctx.runAndCache`也會把執行的結果暫時儲存起來，因此若是再次呼叫時，會優先把先前執行的資料返回，以節省資源。  
+`ctx.runAndCache`的判斷依據是依照`key`加上`params`來當作工作命名，如果執行多個runAndCache並且`key`與`params`完全相同的話，會被視為是同一個工作，這樣的話fn就只會被執行一次。
+
+使用：
+```js
+const userid = 'abc';
+const rs = await ctx.runAndCache('getUser', ctx.service.getUser, [userid]); // 會執行ctx.service.getUser(userid);
+const rs2 = await ctx.runAndCache('getUser', ctx.service.getUser, [userid]); // 會直接從cache取得資料
+```
+
