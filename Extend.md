@@ -115,6 +115,8 @@ ctx.runInBackground(test, ['參數1', '參數2']);
 如果要知道有哪些錯誤發生在背景裡，可以監聽`onBackgroundError`事件。
 
 ### ctx.runAndCache
+> v0.1.4 之後支援
+
 定義：
 ```js
 ctx.runAndCache(key:String, fn:function, params:[*]): Promise
