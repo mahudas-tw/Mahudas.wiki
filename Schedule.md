@@ -42,7 +42,7 @@ cron | String | 一般cron的表示法, interval與cron是互斥的設定，如�
 start | Boolean | 是否馬上啟動job，預設為false
 immediate | Boolean | 是否馬上執行一次task，預設為false,
 enable | Boolean | 是否enable，若是false則不會採用這個schedule，預設為true
-env | String | 如果env符合process.env.APP_ENV才採用這個schedule，不設定此值的話就是所有的env都採用
+env | String,[String] | 如果env符合process.env.APP_ENV才採用這個schedule，不設定此值的話就是所有的env都採用。env可以是字串或是陣列，如果需要設定多個env就可以使用陣列。
 timeZone | String | 時區設定，預設為Taipei，此設定通常是在cron模式下才會有意義，在interval模式下不會使用到這個參數
 
 > *註：cron的最左邊是秒，請參考`cron`這個package(https://www.npmjs.com/package/cron)
