@@ -19,3 +19,6 @@
 
 ## Validator
 [@mahudas/validator](https://github.com/mahudas-tw/mahudas-validator)
+
+## LocalCache
+[@mahudas/localcache](https://github.com/mahudas-tw/mahudas-localcache)
