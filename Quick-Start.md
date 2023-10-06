@@ -1,55 +1,31 @@
 # 快速開始
 
-## 啟動Mahudas
-
-### 開發模式
-要開發Mahudas的話，直接在Mahudas根目錄上啟動即可。  
-在這種模式之下，app.startMode==='standalone'。
+## 專案使用(framework模式)
+開啟一個空的專案，安裝`Mahudas`：
 ```
-npm i
-node index
+npm init
+npm i mahudas -s
 ```
-
-### npm
 在package.json的script裡加上啟動命令：
 ```json
 {
   "script": {
-    "mahudas": "NODE_ENV=dev APP_ENV=dev mahudas"
+    "mahudas": "mahudas"
   }
 }
 ```
-
-安裝mahudas並執行，在這種模式下啟動，app.startMode==='framework'
-```
-npm mahudas -s
-npm run mahudas
-```
-
-### 本地掛載
-目前可以透過GitHub或是指定本機目錄的方式來將Mahudas安裝到自行編寫的App之下。  
-例如：
-```
-npm i ../2022_08_Mahudas --save
-```
-
-然後在package.json的script裡加上啟動命令：
-```json
-{
-  "script": {
-    "mahudas": "NODE_ENV=dev APP_ENV=dev mahudas"
-  }
-}
-```
-
-接著使用npm啟動Mahudas，在這種模式下啟動，app.startMode==='framework'
+然後直接透過npm執行就可以啟動Mahudas：
 ```
 npm run mahudas
 ```
+
+在這種模式下啟動，app.startMode==='framework'。  
+Mahudas預設的啟動環境為`NODE_ENV=dev APP_ENV=local`，Mahudas的設定檔基本上是以判斷`APP_ENV`為主。  
+設定檔的使用可以參考設定檔的章節。
 
 ## framework模式下的程式進入點
 當Mahudas被掛載成framework時，基本上並沒有一定需要某個程式進入點。因為controller、middleware、router...等等的資源都會被Mahudas主動載入。  
-Mahudas App的目錄結構跟Mahudas的原始結構一樣，唯一的差別是，Mahudas會在Mahudas App的根目錄尋找app.js並載入它。  
+Mahudas App的目錄結構跟Mahudas的原始結構一樣，唯一的差別是，framework模式下Mahudas會在程式執行的根目錄尋找app.js並載入它。  
 開發者可以透過app.js處理生命週期或是其他需要早期被執行的程式：
 ```js
 // app.js
@@ -62,6 +38,16 @@ module.exports = (app) => {
   });
 }
 ```
+
+## Mahudas的啟動參數
+有時我們希望由程式裡建立Mahudas來擁有更多的自由度時，我們可以在程式裡才new一個Mahudas的instance出來使用，這時允許帶入參數：
+```js
+const app = new Mahudas(options);
+```
+參數 | 說明
+--- | ---
+startMode | 通常不會特別指定，預設會由Mahudas自行判斷，除非是要成為mount模式才需要指定startMode='mount'
+root | 可以直接指定app的根目錄，這種情況通常是在啟動目錄與Mahudas app不在同一個層級時，強制指定app目錄。有時在進行測試時，這個參數也會很有用。
 
 ## mount模式
 在某些時候Mahudas可能不會是主要的http server，而是掛載到別的http server，例如: Nuxt。
@@ -77,14 +63,11 @@ const app = new Mahudas({
 module.exports = app.callback();
 ```
 
-## 啟動參數
-如果開發者自行new Mahudas()時，可以允許帶入參數：
-```js
-const app = new Mahudas(options);
+## 開發Mahudas核心
+要開發Mahudas的話，須先clone Mahudas下來，然後直接在Mahudas根目錄上啟動即可。  
+在這種模式之下，app.startMode==='standalone'。
 ```
-參數 | 說明
---- | ---
-startMode | 通常不會特別指定，預設會由Mahudas自行判斷，除非是要成為mount模式才需要指定startMode='mount'
-root | 可以直接指定app的根目錄，這種情況通常是在啟動目錄與Mahudas app不在同一個層級時，強制指定app目錄。有時在進行測試時，這個參數也會很有用。
-
+npm i
+node index
+```
 
