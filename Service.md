@@ -13,8 +13,8 @@ ctx.service.user.login
 ctx.service.user.vip.create
 ```
 
-## 非request階段時的service操作
-由於service是透過`ctx.service`取得，因此如果是要在非request的狀態下操作service的話，需要透過`app.newContext()`來取得一個假設的ctx：  
+## 在無法取得ctx的狀況下呼叫service
+由於呼叫service需要透過`ctx`，因此如果是要在非request的狀態下呼叫service的話，我們可以透過`app.newContext()`來取得一個假設的ctx：  
 ```js
 const ctx = app.newContext();
 ctx.service.user.login();
