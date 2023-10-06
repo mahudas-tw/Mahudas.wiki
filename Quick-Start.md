@@ -25,8 +25,8 @@ Mahudas預設的啟動環境為`NODE_ENV=dev APP_ENV=local`，Mahudas的設定�
 
 ## framework模式下的程式進入點
 當Mahudas被掛載成framework時，基本上並沒有一定需要某個程式進入點。因為controller、middleware、router...等等的資源都會被Mahudas主動載入。  
-Mahudas App的目錄結構跟Mahudas的原始結構一樣，唯一的差別是，framework模式下Mahudas會在程式執行的根目錄尋找app.js並載入它。  
-開發者可以透過app.js處理生命週期或是其他需要早期被執行的程式：
+也就是說如果已經寫好了controller及router，主機就可以正常運作。  
+不過有時我們會需要在一開始依照Mahudas不同的生命週期處理不同的事項時，我們可以在根目錄放置一個`app.js`，framework模式下Mahudas會在程式執行的根目錄尋找app.js並載入它。  
 ```js
 // app.js
 module.exports = (app) => {
