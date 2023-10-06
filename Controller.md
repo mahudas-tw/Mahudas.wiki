@@ -7,8 +7,8 @@ controller支援巢狀結構，例如：
 ```
 會被轉換成
 ```
-app.controller.user.login
-app.controller.user.vip.create
+ctx.controller.user.login
+ctx.controller.user.vip.create
 ```
 
 # Controller的寫法
