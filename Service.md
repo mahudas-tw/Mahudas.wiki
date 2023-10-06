@@ -1,6 +1,6 @@
 # Service
 service統一放在 `/app/service/` 目錄裡，Ｍahudas會將service注入到 `ctx.service` 裡。  
-在大部分的情況下，`ctx.service` 裡的serrvice可以透過`this.ctx`取得ctx物件。  
+service本身可以透過`this.ctx`取得`ctx`。  
 
 service支援巢狀結構，例如：
 ```
