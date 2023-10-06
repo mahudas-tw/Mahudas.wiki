@@ -1,8 +1,7 @@
 # Application
 Mahudas Application繼承自Koa。
 
-## methods
-### Mahudas Constructor
+## Constructor
 Mahudas在實體化時可以被帶入參數：
 ```js
 const app = new Mahudas(options);
@@ -13,8 +12,17 @@ const app = new Mahudas(options);
 startMode | String | 通常不會特別指定，預設會由Mahudas自行判斷，除非是要成為mount模式才需要指定startMode='mount'
 root | String | 可以直接指定app的根目錄，這種情況通常是在nodejs啟動目錄(process.cwd())與Mahudas app不在同一個層級時，強制指定app目錄。有時在進行測試時，這個參數也會很有用。
 
+## 取得app
+在大部分的時候(service、controller、schedule)，如果有接觸到`ctx`時，都可以透過`ctx.app`取得。  
+其他的時候(app.js、router、extend...)，`app`會由參數帶入，例如：
+```js
+module.exports = (app) => {
+  ...
+}
+```
 
-### app.newContext([req])
+## Methods
+### app.newContext(req)
 用來產生一個空的ctx，可以用來模擬一個ctx並用來呼叫service。  
 req為optional，是一個物件，如果需要給予新的ctx一些資訊(例如header)，可在呼叫`app.newContext`時順便帶入。
 
