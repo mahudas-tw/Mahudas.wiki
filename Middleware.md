@@ -11,6 +11,8 @@ app.middleware.user.jwt
 app.middleware.user.vip.jwt
 ```
 
+載入的middleware「並不會自動生效」，需要在router裡自己將middleware套用。
+
 # Middleware的寫法
 middleware的寫法跟一般Koa的寫法差不多：  
 1. 回傳一個物件，裡面包含一個或多個middleware
